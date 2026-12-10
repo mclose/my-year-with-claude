@@ -11,6 +11,24 @@ short practice plan, and a just-for-fun section.
 your claude.ai export if you have one. Sorry, ChatGPT and Grok people: it can't see your
 history, and teaching it would mean starting over. Copilot people: thoughts and prayers.
 
+## TL;DR
+
+1. You need Claude Code and Python 3.9+.
+2. Download `my-year-with-claude.zip` from Releases. Its SHA-256 must match the code you
+   were sent separately.
+3. Unzip it. From your home folder (not inside this one), ask Claude to read the folder and
+   tell you if anything in it is sketchy.
+4. Open the folder in Claude Code. Ask it to run `echo test`: it should be blocked.
+5. Type `/my-year-with-claude`. Approve only commands starting with
+   `py -3 -I .claude/skills/my-year-with-claude/scripts/` (Windows) or
+   `python3 -I .claude/skills/my-year-with-claude/scripts/` (Mac).
+6. Open `out/board.html`. To compare, trade the `.compare.json` file in `out`.
+
+Read-only, offline, writes only to `out`. Claude sees counts plus about 180 of your typed
+prompts, cut short and scrubbed. About 20-30 minutes.
+
+## The long version
+
 It works the same on Windows and Mac. Only the few commands you type before Claude starts
 differ, and both are shown. On Windows use **PowerShell** (Start menu → type "PowerShell").
 On a Mac use **Terminal**. On Linux, use the Mac lines.
