@@ -1,0 +1,8 @@
+# your results and your export stay on your machine
+out/
+in/*
+!in/README.txt
+__pycache__/
+*.pyc
+.DS_Store
+dist/
