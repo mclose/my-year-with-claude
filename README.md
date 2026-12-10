@@ -7,6 +7,10 @@ short practice plan, and a just-for-fun section.
 
 *Unofficial. Not made by, endorsed by or affiliated with Anthropic.*
 
+**Claude Code only (mostly).** It reads Claude Code's own files and leans on its hooks, plus
+your claude.ai export if you have one. Sorry, ChatGPT and Grok people: it can't see your
+history, and teaching it would mean starting over. Copilot people: thoughts and prayers.
+
 It works the same on Windows and Mac. Only the few commands you type before Claude starts
 differ, and both are shown. On Windows use **PowerShell** (Start menu → type "PowerShell").
 On a Mac use **Terminal**. On Linux, use the Mac lines.
