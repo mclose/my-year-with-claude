@@ -61,5 +61,15 @@ for exp, label, ev in CASES:
     ok = r.returncode == exp
     bad += not ok
     if not ok: print("FAIL", label, "exit", r.returncode, r.stderr.strip()[:120])
+# the hook command itself, as Claude Code runs it: must fail closed with no Python
+HOOK = json.load(open(os.path.join(P, ".claude/settings.json")))["hooks"]["PreToolUse"][0]["hooks"][0]["command"]
+BASH = "/bin/bash" if os.path.exists("/bin/bash") else "bash"
+for exp, label, path, ev in [(0, "hook allows ls", os.environ["PATH"], bash("ls compare")),
+                             (2, "hook blocks echo", os.environ["PATH"], bash("echo test")),
+                             (2, "hook, no python", "/nonexistent", bash("ls compare"))]:
+    r = subprocess.run([BASH, "-c", HOOK], input=json.dumps(ev), capture_output=True, text=True,
+                       env={**os.environ, "CLAUDE_PROJECT_DIR": P, "PATH": path})
+    CASES.append((exp, label, ev)); ok = r.returncode == exp; bad += not ok
+    if not ok: print("FAIL", label, "exit", r.returncode, r.stderr.strip()[:120])
 print(f"{len(CASES) - bad}/{len(CASES)} pass")
 sys.exit(1 if bad else 0)

@@ -17,7 +17,7 @@ collectors are merged in by `--metrics`, so do not copy them by hand. Add a seri
     "title": "Short shareable verdict, under 90 characters",
     "stats": [{"value": "14,785", "label": "Claude Code prompts"}],
     "strongest": "str", "weakest": "str", "unique": "str", "one_move": "str",
-    "footer": "how it was made, one line"
+    "footer": "how it was made, one line; never claim nothing left the computer (the prompt sample was read by Claude)"
   },
   "dimensions": [
     {"id": "prompting", "name": "Prompting & task framing", "score": 5,

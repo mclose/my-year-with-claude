@@ -8,7 +8,7 @@ description: >-
   types /my-year-with-claude or asks for their Claude year in review.
 compatibility: Claude Code on Windows, macOS or Linux; Python 3.9+ (stdlib only). Runs offline.
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # My Year with Claude
@@ -21,6 +21,10 @@ rubric, so the scores line up.
 
 - **Read-only, offline, inside this folder.** Write only under `out/`. Never change their
   settings, memory, projects, other folders or git repos.
+- **Say plainly what left the computer.** The scripts are offline, but everything you read in this
+  session, including the prompt sample, went to Anthropic as part of it. Never write that nothing
+  left the computer, on the board or in chat. Say it was measured from local logs, with a redacted
+  prompt sample read by Claude.
 - **Never open raw history or transcripts.** Use only `out/metrics.json` (counts) and
   `out/prompts-digest.md` (redacted samples of their typed prompts). The guard blocks
   everything else, and that block is intentional. Don't try to work around it.

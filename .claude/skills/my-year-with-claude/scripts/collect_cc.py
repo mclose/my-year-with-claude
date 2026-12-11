@@ -15,6 +15,7 @@ import argparse
 import collections
 import glob
 import hashlib
+import secrets
 import json
 import os
 import re
@@ -105,7 +106,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--since", help="YYYY-MM-DD inclusive")
     p.add_argument("--until", help="YYYY-MM-DD inclusive")
     p.add_argument("--year", type=int, help="shorthand for --since YEAR-01-01 --until YEAR-12-31")
-    p.add_argument("--redact-projects", action="store_true", help="replace project names with stable labels")
+    p.add_argument("--redact-projects", action="store_true", help="replace project names with labels that are stable within one run")
     p.add_argument("--dry-run", action="store_true", help="show what would be read and written; write nothing")
     a = p.parse_args()
     if a.year:
@@ -142,6 +143,7 @@ class Window:
 def project_namer(redact: bool):
     home = str(Path.home())
     cache: dict[str, str] = {}
+    salt = secrets.token_bytes(16)  # fresh each run: labels are stable within a run, not guessable
 
     def name(raw: str) -> str:
         n = (raw or "?").replace(home + "/projects/", "").replace(home, "~")
@@ -149,7 +151,7 @@ def project_namer(redact: bool):
         if not redact:
             return n or "~"
         if n not in cache:
-            cache[n] = "project-" + hashlib.sha256(n.encode()).hexdigest()[:6]
+            cache[n] = "project-" + hashlib.sha256(salt + n.encode()).hexdigest()[:6]
         return cache[n]
     return name
 

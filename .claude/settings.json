@@ -20,7 +20,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "G=\"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\"; if command -v py >/dev/null 2>&1; then exec py -3 \"$G\"; else exec python3 \"$G\"; fi"
+            "command": "G=\"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\"; if command -v py >/dev/null 2>&1; then py -3 \"$G\"; elif command -v python3 >/dev/null 2>&1; then python3 \"$G\"; else echo \"my-year-with-claude guard: no Python found, so every call is blocked. Install Python 3.9+ and restart Claude Code.\" >&2; exit 2; fi; [ $? -eq 0 ] || exit 2"
           }
         ]
       }
