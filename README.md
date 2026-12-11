@@ -5,6 +5,10 @@ An honest review of how you've used Claude Code this year. It's scored on a fixe
 page to keep: a scorecard, plain answers about where you're typical, strong and weak, a
 short practice plan, and a just-for-fun section.
 
+![The scorecard from the author's own run: 5.25 out of 10, where 5 is typical](docs/scorecard.png)
+
+*Mine. 5 is typical, so I'm a little above average and a lot below what I'd have guessed.*
+
 *Unofficial. Not made by, endorsed by or affiliated with Anthropic.*
 
 **For personal use only.** Run it on your own machine and your own Claude history, never on
