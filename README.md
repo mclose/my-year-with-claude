@@ -7,13 +7,17 @@ short practice plan, and a just-for-fun section.
 
 *Unofficial. Not made by, endorsed by or affiliated with Anthropic.*
 
+**For personal use only.** Run it on your own machine and your own Claude history, never on
+work accounts, work machines or anything work-related.
+
 **Claude Code only (mostly).** It reads Claude Code's own files and leans on its hooks, plus
 your claude.ai export if you have one. Sorry, ChatGPT and Grok people: it can't see your
 history, and teaching it would mean starting over. Copilot people: thoughts and prayers.
 
 ## TL;DR
 
-1. You need Claude Code and Python 3.9+.
+1. Personal use only: your own machine, your own Claude history, nothing work-related.
+   You need Claude Code and Python 3.9+.
 2. Download `my-year-with-claude.zip` from Releases. Its SHA-256 must match the code you
    were sent separately.
 3. Unzip it. From your home folder (not inside this one), ask Claude to read the folder and
